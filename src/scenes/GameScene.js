@@ -29,6 +29,30 @@ export default class GameScene extends Phaser.Scene {
     createDungeon() {
         const size = this.tileSize;
         const g = this.add.graphics();
-    }
+        const rows = 20;
+        const cols = 30;
 
+        this.map = [];
+        for (let y =0; y < rows; y++) {
+            this.map[y] = [];
+            for (let x = 0; x < cols; x++) {
+                const wall =
+                    x === 0 || y === 0 ||
+                    x === cols - 1 || y === rows - 1 ||
+                    (x === 9 && y >= 4 && y <= 10) ||
+                    (x === 17 && y >= 8 && y <= 14) ||
+                    (x === 22 && x <= 25 && y === 6);
+                this.map[y][x] = Number(wall);
+                const px = x * size;
+                const py = y * size;
+
+                g.fillStyle(wall ? 0x343744 : 0x222530);
+                g.fillRect(px, py, size, size);
+
+            }
+        }
+    }
+    createControls() {
+
+    }
 }
