@@ -73,8 +73,8 @@ export default class GameScene extends Phaser.Scene {
 
     createPlayer() {
         const size = this.tileSize;
-        const y = this.playerPosition.y * size / 2;
-        const x = this.playerPosition.x * size / 2;
+        const y = this.playerPosition.y * size + size / 2;
+        const x = this.playerPosition.x * size + size / 2;
 
         this.player = this.add.container(x, y,[
             this.add.ellipse(0, 9, 25, 12, 0x000000, 0.35),
@@ -109,7 +109,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     movePlayer(dx, dy) {
-        const y = this.playerPosition.y + dx;
+        const y = this.playerPosition.y + dy;
         const x = this.playerPosition.x + dx;
 
         if (this.map[y]?.[x] !== 0) return;
