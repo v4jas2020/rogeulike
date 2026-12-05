@@ -58,7 +58,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     createControls() {
-        this.keys = this.input.addKeys({
+        this.keys = this.input.keyboard.addKeys({
             up: 'W',
             down: 'S',
             left: "A",
