@@ -11,13 +11,13 @@ export default class GameScene extends Phaser.Scene {
            fontSize: '12px',
         });
 
-        this.add.text(20, 15, 'ROGUELIKE GAME', {
+        this.add.text(5, 5, 'ROGUELIKE GAME', {
             fontSize: '22px',
             fontStyle: 'normal',
             color: '#f4dbdb'
         });
 
-        this.add.text(20, 605, 'Dungeon Level 1', {
+        this.add.text(400, 15, 'Dungeon Level 1', {
             color: '#e8bc66',
             fontSize: '12px',
         });
