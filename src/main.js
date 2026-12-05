@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import GameScene from './scenes/GameScene';
+import './styles/main.css';
 /* Cia eis configas phaser 4 tai kol kas kol kas */
 const config = {
     type: Phaser.AUTO,
