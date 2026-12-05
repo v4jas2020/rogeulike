@@ -20,12 +20,14 @@ export default class GameScene extends Phaser.Scene {
             fontSize: '12px',
         });
     }
+
     constructor() {
         super('GameScene');
         this.moving = false;
         this.tileSize = 32;
         this.playerPosition = { x:3, y: 3 };
     }
+
     createDungeon() {
         const size = this.tileSize;
         const g = this.add.graphics();
@@ -52,6 +54,7 @@ export default class GameScene extends Phaser.Scene {
             }
         }
     }
+
     createControls() {
         this.keys = this.input.addKeys({
             up: 'W',
@@ -65,6 +68,7 @@ export default class GameScene extends Phaser.Scene {
             rightArrow: "RIGHT",
         })
     }
+
     createPlayer() {
         const size = this.tileSize;
         const y = this.playerPosition.y * size / 2;
@@ -78,5 +82,44 @@ export default class GameScene extends Phaser.Scene {
             this.add.rectangle(13, 3, 4, 17, 0xe7e9ef)
                 .setRotation(-0.5)
         ]);
+    }
+
+    update() {
+        if (this.moving) return;
+
+        const kryptis = {
+            up: [0, -1],
+            down: [0, 1],
+            right: [1, 0],
+            left: [-1, 0],
+            upArrow: [0, -1],
+            downArrow: [0, 1],
+            rightArrow: [1, 0],
+            leftArrow: [-1, 0]
+        };
+
+        for (const [key, [dx, dy]] of Object.entries(kryptis)) {
+            if (Phaser.Input.Keyboard.JustDown(this.keys[key])) {
+                this.movePlayer(dx, dy);
+                break;
+            }
+        }
+    }
+
+    movePlayer(dx, dy) {
+        const y = this.playerPosition.y + dx;
+        const x = this.playerPosition.x + dx;
+
+        if (this.map[y]?.[x] !== 0) return;
+        this.moving = true;
+        this.playerPosition = { x, y };
+
+        this.tweens.add({
+            targets: this.player,
+            duration: 110,
+            x: x * this.tileSize + this.tileSize / 2,
+            y: y * this.tileSize + this.tileSize / 2,
+            onComplete: () => this.moving = false,
+        })
     }
 }
