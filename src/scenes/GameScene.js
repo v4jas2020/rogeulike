@@ -1,3 +1,5 @@
+import Phaser from "phaser"; /* It did not work because phaser was not imported. */
+
 export default class GameScene extends Phaser.Scene {
     create() {
         this.createDungeon();
