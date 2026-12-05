@@ -53,6 +53,30 @@ export default class GameScene extends Phaser.Scene {
         }
     }
     createControls() {
+        this.keys = this.input.addKeys({
+            up: 'W',
+            down: 'S',
+            left: "A",
+            right: "D",
+            /* WASD Valdymas ^ o apacioje su arrow keys bus */
+            upArrow: "UP",
+            downArrow: "DOWN",
+            leftArrow: "LEFT",
+            rightArrow: "RIGHT",
+        })
+    }
+    createPlayer() {
+        const size = this.tileSize;
+        const y = this.playerPosition.y * size / 2;
+        const x = this.playerPosition.x * size / 2;
 
+        this.player = this.add.container(x, y,[
+            this.add.ellipse(0, 9, 25, 12, 0x000000, 0.35),
+            this.add.circle(0, 0, 11, 0x477bbd),
+            this.add.circle(0, -5, 7, 0xbfcbdc),
+            this.add.rectangle(0, -5, 10, 3, 0x252b37),
+            this.add.rectangle(13, 3, 4, 17, 0xe7e9ef)
+                .setRotation(-0.5)
+        ]);
     }
 }
